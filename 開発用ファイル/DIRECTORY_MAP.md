@@ -1,13 +1,13 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-03（神社コラム21記事追加） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
-- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全48ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
+- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全69ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
 - **EC サイト `/ec/`**: WordPress + WooCommerce のサイト本体（PHP）。商品ページ・カート・マイアカウントはここで動的に生成されます。
 
-> `sitemap.xml` の48件と、ローカルにある `index.html` の48件は完全に一致しています。静的ページどうしのリンク切れはありません。
+> `sitemap.xml` の69件と、ローカルにある `index.html` の69件は完全に一致しています。静的ページどうしのリンク切れはありません。
 
 ---
 
@@ -46,23 +46,24 @@
 │   └── ichiryu/                    一粒万倍日とは？2026年はいつ？
 │
 ├── column/                         神社参拝ガイド（コラム一覧）
-│   └── shrine/                     神社コラム記事
+│   └── shrine/                     神社コラム記事（43記事）
 │       ├── css/style.css           コラム専用スタイル
 │       │
-│       │  ── 参拝・神社の基礎 ──
+│       │  ── 参拝の基本（5） ──
 │       ├── shrine_visit/           神社のお参りの仕方
 │       ├── visit_attire/           神社に行く時の服装
-│       ├── shrine_history/         神社の歴史
-│       ├── shrine_fox/             神社のきつねの意味
-│       ├── omikuji_hankyo/         おみくじの半凶とは
+│       ├── newyear_hours/          初詣のおすすめの時間帯
+│       ├── newyear_visit/          初詣の参拝の仕方
+│       ├── prayer_words/           神社でお参りするときの言葉
 │       │
-│       │  ── ご祈祷・お祓い ──
+│       │  ── ご祈祷・お祓い（5） ──
 │       ├── prayer_ritual/          ご祈祷（御祈祷）とは
 │       ├── purification_meaning/   お祓いとは
 │       ├── household_safety/       家内安全とは
-│       ├── fukuoka_yakubarai/      福岡で厄払いができる神社
+│       ├── misfortune_removal/     厄払いとは（2027年厄年早見表）
+│       ├── site_purification/      清祓（きよはらい）とは
 │       │
-│       │  ── 初穂料・のし袋 ──
+│       │  ── 初穂料・のし袋（13） ──
 │       ├── offering_meaning/       初穂料の読み方・意味
 │       ├── envelope_writing/       初穂料の封筒・のし袋の書き方
 │       ├── money_insert/           初穂料のお金の入れ方
@@ -72,12 +73,36 @@
 │       ├── car_purification/       車のお祓いの初穂料
 │       ├── safe_delivery/          安産祈願の初穂料
 │       ├── shichigosan_offering/   七五三の初穂料
+│       ├── tamagushi_fee/          玉串料の金額相場と書き方
+│       ├── thanks_visit/           神社のお礼参りの金額
+│       ├── donation_envelope/      御寄付の封筒の書き方
+│       ├── membership_fee/         護持会費の封筒の書き方
 │       │
-│       │  ── お守り ──
+│       │  ── お守り（7） ──
 │       ├── amulet_meaning/         お守りの意味
 │       ├── amulet_types/           お守りの種類一覧
 │       ├── amulet_colors/          お守りの色の意味一覧
-│       └── substitute_amulet/      身代わりお守りとは
+│       ├── substitute_amulet/      身代わりお守りとは
+│       ├── victory_amulet/         勝守（かちまもり）とは
+│       ├── morioka_hachiman/       盛岡八幡宮のお守り
+│       ├── ishikiri_amulet/        石切神社のお守りの種類
+│       │
+│       │  ── 神社の知識（7） ──
+│       ├── shrine_history/         神社の歴史
+│       ├── shrine_fox/             神社のきつねの意味
+│       ├── omikuji_hankyo/         おみくじの半凶とは
+│       ├── divine_blessing/        ご利益とは
+│       ├── shinmei_meaning/        神明とは
+│       ├── sacred_forest/          神社の杜（鎮守の杜）とは
+│       ├── shrine_talisman/        神符とは
+│       │
+│       │  ── 地域ガイド（福岡ほか）（6） ──
+│       ├── fukuoka_yakubarai/      福岡で厄払いができる神社
+│       ├── fukuoka_fortune/        福岡の金運の神社
+│       ├── fukuoka_wishes/         福岡で願いが叶うといわれる神社
+│       ├── fukuoka_chinowa/        福岡の茅の輪くぐり
+│       ├── shrine_association/     福岡県神社庁とは
+│       └── keigo_park/             警固公園安全安心センター
 │
 └── ec/                             EC サイト（WordPress / WooCommerce）
     ├── cart/                       お買い物カゴ（動的・クロール除外）
@@ -98,8 +123,8 @@
 | 飾り物・アクセサリー | `/kazari/` | 5 |
 | 木札・プレート | `/plate/` | 3 |
 | シーズン | `/season/` | 2 |
-| 神社コラム | `/column/`, `/column/shrine/` | 23（一覧1＋記事22） |
-| **合計** | | **48** |
+| 神社コラム | `/column/`, `/column/shrine/` | 44（一覧1＋記事43） |
+| **合計** | | **69** |
 
 ---
 
@@ -108,7 +133,7 @@
 ```
 site-file/
 ├── index.html              トップページ
-├── sitemap.xml             静的48ページのサイトマップ
+├── sitemap.xml             静的69ページのサイトマップ
 ├── robots.txt              /ec/ の管理画面・カート・決済などをクロール除外
 ├── README.md
 ├── .gitignore              wp-config.php・WooCommerce ログなどを除外
@@ -146,7 +171,7 @@ site-file/
 ### ファイル数のめやす
 
 - 全体: 約2万3千ファイル（うち約1万9千が `ec/` 内の WordPress・プラグイン）
-- 静的サイトのページ: `index.html` × 48
+- 静的サイトのページ: `index.html` × 69
 - `ec/` は PHP が約1万3千ファイルで、大半は WooCommerce と Google Site Kit のプラグインです。
 
 ---

@@ -1,0 +1,64 @@
+/* コラム一覧（/column/）
+   カテゴリごとに記事のアイキャッチを横スクロールで並べる。本文は 開発用ファイル/build_column_index.py で生成 */
+.col-index{
+  --ci-text:#1a1a1a;
+  --ci-sub:#7e7e7e;
+  --ci-line:#c6c6c6;
+  --ci-bg:#f8f8f8;
+  --ci-accent:#00afb2;
+  color:var(--ci-text);
+  padding:8px 0 80px;
+}
+.col-index a{color:inherit;text-decoration:none}
+
+.col-index .en{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;letter-spacing:.08em;color:var(--ci-sub)}
+.col-index .en::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ci-accent)}
+
+/* ページ見出し */
+.col-index .list-head{padding:32px 0 44px}
+.col-index .list-head h1{margin:6px 0 0;font-size:30px;font-weight:700;line-height:1.6}
+.col-index .list-head .lead{margin:14px 0 0;font-size:15px;line-height:1.9}
+
+/* カテゴリへのジャンプ */
+.col-index .cat-nav{display:flex;flex-wrap:wrap;gap:12px;margin:-12px 0 56px}
+.col-index .cat-nav a{padding:6px 20px;border:1px solid var(--ci-line);border-radius:999px;font-size:14px;transition:border-color .3s,color .3s}
+.col-index .cat-nav a:hover{border-color:var(--ci-accent);color:var(--ci-accent)}
+
+/* カテゴリ見出し */
+.col-index .cat-sec{scroll-margin-top:140px}
+.col-index .cat-sec + .cat-sec{margin-top:96px}
+.col-index .cat-head{position:relative;display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:14px;border-bottom:1px solid var(--ci-line)}
+.col-index .cat-head::after{content:"";position:absolute;left:0;bottom:-1px;width:80px;height:2px;background:var(--ci-accent)}
+.col-index .cat-head h2{margin:0;padding:0;border:0;background:none;font-size:24px;font-weight:700;line-height:1.5}
+.col-index .cat-head h2::before,.col-index .cat-head h2::after{content:none}
+.col-index .cat-head .en::before{display:none}
+
+/* 横スクロールのカード列 */
+.col-index .col-grid{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc(25% - 18px);gap:24px;
+  overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;
+  scrollbar-width:thin;scrollbar-color:var(--ci-accent) transparent;
+}
+.col-index .col-grid::-webkit-scrollbar{height:6px}
+.col-index .col-grid::-webkit-scrollbar-thumb{background:var(--ci-accent);border-radius:3px}
+.col-index .col-card{display:block;scroll-snap-align:start}
+.col-index .thumb{aspect-ratio:1/1;margin-bottom:14px;overflow:hidden;background:var(--ci-bg)}
+.col-index .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.col-index .col-card:hover .thumb img{opacity:.8}
+.col-index .thumb-none{display:flex;align-items:center;justify-content:center;border:1px solid #eee}
+.col-index .thumb-none span{font-size:12px;letter-spacing:.12em;color:#b5b5b5}
+.col-index .col-card h3{margin:4px 0 6px;padding:0;border:0;background:none;font-size:15px;font-weight:700;line-height:1.6}
+.col-index .col-card h3::before,.col-index .col-card h3::after{content:none}
+.col-index .col-card:hover h3{color:var(--ci-accent)}
+.col-index .col-card time{font-size:13px;color:var(--ci-sub)}
+
+@media screen and (max-width:900px){
+  .col-index .list-head{padding:16px 0 32px}
+  .col-index .list-head h1{font-size:22px}
+  .col-index .cat-nav{margin:-8px 0 40px}
+  .col-index .cat-sec + .cat-sec{margin-top:64px}
+  .col-index .cat-head h2{font-size:20px}
+  .col-index .col-grid{grid-auto-columns:44%;gap:14px}
+  .col-index .col-card h3{font-size:14px}
+  .col-index .col-card time{font-size:12px}
+}
