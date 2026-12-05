@@ -3,7 +3,7 @@
 使い方:
   python build_column_index.py            （site-file/開発用ファイル から実行）
 
-- カテゴリは CATEGORIES の順に1セクションずつ並ぶ（いまは「神社」のみ）
+- カテゴリは CATEGORIES の順に1セクションずつ並ぶ（「神社」「和服」）
 - 各記事の h1・アイキャッチ（*_00.webp）・更新日（article:modified_time）を記事の index.html から読む
 - 記事は更新日の新しい順（同日はアイキャッチのある記事が先）。アイキャッチがない記事は「NO IMAGE」の枠を表示する
 - 書き換えるのは本文（breadcrumb の後ろ〜entry-content の終わり）だけで、<head> はそのまま
@@ -19,10 +19,12 @@ INDEX = os.path.join(ROOT, 'column', 'index.html')
 # (ディレクトリ, 見出し, 英字ラベル, アンカー)
 CATEGORIES = [
     ('shrine', '神社', 'Shrine', 'shrine'),
+    ('j-cloth', '和服', 'Kimono', 'j-cloth'),
 ]
 
 LEAD = ('神社のお参りの仕方、ご祈祷の受け方、初穂料ののし袋の書き方やお金の入れ方、'
-        'お守りの種類と意味など、神社参拝に役立つ知識をまとめたコラムです。')
+        'お守りの種類と意味など神社参拝に役立つ知識と、和装の髪型や小物、和装の結婚式など'
+        '着物にまつわる知識をまとめたコラムです。')
 
 MARK_START = '<!-- col-index: build_column_index.py で生成 -->'
 MARK_END = '<!-- /col-index -->'
@@ -42,8 +44,9 @@ def article_info(cat_dir, slug):
     mod = re.search(r'article:modified_time" content="([\d-]+)', page) or \
         re.search(r'article:published_time" content="([\d-]+)', page)
     date = mod.group(1)[:10] if mod else ''
-    eye = re.search(r'<img [^>]*?src="\.\./\.\./\.\./(asset/[^"]+)"[^>]*class="eye-catch-image', page)
-    img = '../' + eye.group(1) if eye else ''
+    # アイキャッチは asset/ の画像か、画像サーバー（https://image.re-cultu.com/...）の画像
+    eye = re.search(r'<img [^>]*?src="(?:\.\./\.\./\.\./(asset/[^"]+)|(https://[^"]+))"[^>]*class="eye-catch-image', page)
+    img = ('../' + eye.group(1) if eye.group(1) else eye.group(2)) if eye else ''
     return {'slug': slug, 'title': html.unescape(title), 'date': date, 'img': img}
 
 

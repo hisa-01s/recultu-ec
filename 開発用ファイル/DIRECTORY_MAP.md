@@ -1,6 +1,6 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-03（神社コラム21記事追加） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-05（和装7記事をコラム（和服）に追加（hair-fifty は移動して301リダイレクト）、j-cloth/wedding の本文を更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
@@ -27,8 +27,7 @@
 │
 ├── j-cloth/                        和服（カテゴリトップ）
 │   ├── j-cloth/                    日本の和服・着物の変遷と主要な種類
-│   ├── hair-fifty/                 50代向け和装の髪形（黒留袖）
-│   ├── wedding/                    和装結婚式の全て
+│   ├── wedding/                    和装の結婚式ガイド
 │   └── happi/                      法被
 │       └── how-to-wear/            法被の着方完全ガイド
 │
@@ -45,7 +44,15 @@
 ├── season/                         シーズン（カテゴリトップ）
 │   └── ichiryu/                    一粒万倍日とは？2026年はいつ？
 │
-├── column/                         神社参拝ガイド（コラム一覧）
+├── column/                         コラム一覧（神社・和服）
+│   ├── j-cloth/                    和服コラム記事（7記事）
+│   │   ├── hair_fifty/             和装 50代の髪型（旧 /j-cloth/hair-fifty/ から301リダイレクト）
+│   │   ├── bag/                    和装バッグの選び方
+│   │   ├── bra/                    和装ブラとは
+│   │   ├── hairpin/                和装の髪飾りの選び方
+│   │   ├── hairstyle/              和装の髪型ガイド
+│   │   ├── wedding_hair/           和装結婚式の髪型
+│   │   └── wedding_photo/          和装ウエディングフォトの相場と選び方
 │   └── shrine/                     神社コラム記事（43記事）
 │       ├── css/style.css           コラム専用スタイル
 │       │
@@ -119,12 +126,12 @@
 |---|---|---|
 | トップ・理念 | `/`, `/about/` | 2 |
 | 布・和紙 | `/cloth/` | 7 |
-| 和服 | `/j-cloth/` | 6 |
+| 和服 | `/j-cloth/` | 5 |
 | 飾り物・アクセサリー | `/kazari/` | 5 |
 | 木札・プレート | `/plate/` | 3 |
 | シーズン | `/season/` | 2 |
-| 神社コラム | `/column/`, `/column/shrine/` | 44（一覧1＋記事43） |
-| **合計** | | **69** |
+| コラム（神社・和服） | `/column/`, `/column/shrine/`, `/column/j-cloth/` | 51（一覧1＋記事50） |
+| **合計** | | **75** |
 
 ---
 
@@ -141,6 +148,9 @@ site-file/
 │
 ├── about/ cloth/ j-cloth/ kazari/ plate/ season/ column/
 │                           ↑ 各ページの index.html（上記ツリー参照）
+│
+├── asset/                  記事のアイキャッチ・本文画像（column_shrine_<記事名>_NN.webp など）
+│   └── _backup/            記事の内容に合わず使わなくなった画像の保管場所
 │
 ├── wp-content/             静的ページが読み込む共通アセット
 │   ├── themes/
