@@ -1,6 +1,6 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-03（神社コラム21記事追加） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-05（神社コラム38記事の本文を更新・画像を再配置） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
@@ -141,6 +141,9 @@ site-file/
 │
 ├── about/ cloth/ j-cloth/ kazari/ plate/ season/ column/
 │                           ↑ 各ページの index.html（上記ツリー参照）
+│
+├── asset/                  記事のアイキャッチ・本文画像（column_shrine_<記事名>_NN.webp など）
+│   └── _backup/            記事の内容に合わず使わなくなった画像の保管場所
 │
 ├── wp-content/             静的ページが読み込む共通アセット
 │   ├── themes/
