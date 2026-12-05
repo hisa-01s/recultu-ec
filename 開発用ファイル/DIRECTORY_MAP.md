@@ -1,6 +1,6 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-05（和装6記事を神社コラムに追加、和服2記事の本文を更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-05（和装6記事をコラム（和服）に追加、和服2記事の本文を更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
@@ -46,7 +46,14 @@
 │   └── ichiryu/                    一粒万倍日とは？2026年はいつ？
 │
 ├── column/                         神社参拝ガイド（コラム一覧）
-│   └── shrine/                     神社コラム記事（49記事）
+│   ├── j-cloth/                    和服コラム記事（6記事）
+│   │   ├── bag/                    和装バッグの選び方
+│   │   ├── bra/                    和装ブラとは
+│   │   ├── hairpin/                和装の髪飾りの選び方
+│   │   ├── hairstyle/              和装の髪型ガイド
+│   │   ├── wedding_hair/           和装結婚式の髪型
+│   │   └── wedding_photo/          和装ウエディングフォトの相場と選び方
+│   └── shrine/                     神社コラム記事（43記事）
 │       ├── css/style.css           コラム専用スタイル
 │       │
 │       │  ── 参拝の基本（5） ──
@@ -102,15 +109,7 @@
 │       ├── fukuoka_wishes/         福岡で願いが叶うといわれる神社
 │       ├── fukuoka_chinowa/        福岡の茅の輪くぐり
 │       ├── shrine_association/     福岡県神社庁とは
-│       ├── keigo_park/             警固公園安全安心センター
-│       │
-│       │  ── 和装（6） ──
-│       ├── wasou_bag/              和装バッグの選び方
-│       ├── wasou_bra/              和装ブラとは
-│       ├── wasou_hairpin/          和装の髪飾りの選び方
-│       ├── wasou_hairstyle/        和装の髪型ガイド
-│       ├── wasou_wedding_hair/     和装結婚式の髪型
-│       └── wasou_wedding_photo/    和装ウエディングフォトの相場と選び方
+│       └── keigo_park/             警固公園安全安心センター
 │
 └── ec/                             EC サイト（WordPress / WooCommerce）
     ├── cart/                       お買い物カゴ（動的・クロール除外）
@@ -131,7 +130,7 @@
 | 飾り物・アクセサリー | `/kazari/` | 5 |
 | 木札・プレート | `/plate/` | 3 |
 | シーズン | `/season/` | 2 |
-| 神社コラム | `/column/`, `/column/shrine/` | 50（一覧1＋記事49） |
+| コラム（神社・和服） | `/column/`, `/column/shrine/`, `/column/j-cloth/` | 50（一覧1＋記事49） |
 | **合計** | | **75** |
 
 ---
