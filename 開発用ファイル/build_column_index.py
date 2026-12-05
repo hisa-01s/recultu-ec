@@ -44,8 +44,9 @@ def article_info(cat_dir, slug):
     mod = re.search(r'article:modified_time" content="([\d-]+)', page) or \
         re.search(r'article:published_time" content="([\d-]+)', page)
     date = mod.group(1)[:10] if mod else ''
-    eye = re.search(r'<img [^>]*?src="\.\./\.\./\.\./(asset/[^"]+)"[^>]*class="eye-catch-image', page)
-    img = '../' + eye.group(1) if eye else ''
+    # アイキャッチは asset/ の画像か、画像サーバー（https://image.re-cultu.com/...）の画像
+    eye = re.search(r'<img [^>]*?src="(?:\.\./\.\./\.\./(asset/[^"]+)|(https://[^"]+))"[^>]*class="eye-catch-image', page)
+    img = ('../' + eye.group(1) if eye.group(1) else eye.group(2)) if eye else ''
     return {'slug': slug, 'title': html.unescape(title), 'date': date, 'img': img}
 
 

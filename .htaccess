@@ -16,4 +16,7 @@ RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NC]
 
 # 神社コラムの一覧ページを /column/ に移動したため、旧URLを恒久リダイレクト
 RewriteRule ^column/shrine/?$ /column/ [R=301,L]
+
+# 和服の記事をコラム（和服）に移動したため、旧URLを恒久リダイレクト
+RewriteRule ^j-cloth/hair-fifty/?$ /column/j-cloth/hair_fifty/ [R=301,L]
 </IfModule>
