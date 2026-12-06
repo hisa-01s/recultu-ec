@@ -1,13 +1,13 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-05（和装7記事をコラム（和服）に追加（hair-fifty は移動して301リダイレクト）、j-cloth/wedding の本文を更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-06（和服コラム7記事にアイキャッチ・h2画像を設定、コラム一覧に和服サムネイルを追加、ページ数の表記を75に統一、`.htaccess`・`開発用ファイル/` を構成に追記） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
-- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全69ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
+- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全75ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
 - **EC サイト `/ec/`**: WordPress + WooCommerce のサイト本体（PHP）。商品ページ・カート・マイアカウントはここで動的に生成されます。
 
-> `sitemap.xml` の69件と、ローカルにある `index.html` の69件は完全に一致しています。静的ページどうしのリンク切れはありません。
+> `sitemap.xml` の75件と、ローカルにある `index.html` の75件は完全に一致しています（2026-12-06 確認）。静的ページどうしのリンク切れはありません。
 
 ---
 
@@ -44,8 +44,10 @@
 ├── season/                         シーズン（カテゴリトップ）
 │   └── ichiryu/                    一粒万倍日とは？2026年はいつ？
 │
-├── column/                         コラム一覧（神社・和服）
-│   ├── j-cloth/                    和服コラム記事（7記事）
+├── column/                         コラム一覧（神社・和服の2セクション、サムネイル付き）
+│   ├── css/column-index.css        コラム一覧専用スタイル
+│   ├── j-cloth/                    和服コラム記事（7記事・各記事アイキャッチ＋h2画像あり）
+│   │                               ※ 一覧ページなし。スタイルは shrine/css/style.css を共用
 │   │   ├── hair_fifty/             和装 50代の髪型（旧 /j-cloth/hair-fifty/ から301リダイレクト）
 │   │   ├── bag/                    和装バッグの選び方
 │   │   ├── bra/                    和装ブラとは
@@ -54,7 +56,8 @@
 │   │   ├── wedding_hair/           和装結婚式の髪型
 │   │   └── wedding_photo/          和装ウエディングフォトの相場と選び方
 │   └── shrine/                     神社コラム記事（43記事）
-│       ├── css/style.css           コラム専用スタイル
+│       │                           ※ /column/shrine/ は /column/ へ301リダイレクト
+│       ├── css/style.css           コラム記事共通スタイル（神社・和服）
 │       │
 │       │  ── 参拝の基本（5） ──
 │       ├── shrine_visit/           神社のお参りの仕方
@@ -140,16 +143,21 @@
 ```
 site-file/
 ├── index.html              トップページ
-├── sitemap.xml             静的69ページのサイトマップ
+├── sitemap.xml             静的75ページのサイトマップ
 ├── robots.txt              /ec/ の管理画面・カート・決済などをクロール除外
+├── .htaccess             index.html 付きURL→ディレクトリURL、/column/shrine/→/column/、
+│                           /j-cloth/hair-fifty/→/column/j-cloth/hair_fifty/ の301リダイレクト
 ├── README.md
+├── .git/                   Git リポジトリ
 ├── .gitignore              wp-config.php・WooCommerce ログなどを除外
 ├── .claude/launch.json     ローカル確認用サーバー（python http.server :8765）
 │
 ├── about/ cloth/ j-cloth/ kazari/ plate/ season/ column/
 │                           ↑ 各ページの index.html（上記ツリー参照）
 │
-├── asset/                  記事のアイキャッチ・本文画像（column_shrine_<記事名>_NN.webp など）
+├── asset/                  記事のアイキャッチ・本文画像（約370ファイル）
+│   │                       命名: column_shrine_<記事名>_NN.webp / column_j-cloth_<記事名>_NN.webp
+│   │                       （_00 がアイキャッチ、_01〜 が h2 画像）
 │   └── _backup/            記事の内容に合わず使わなくなった画像の保管場所
 │
 ├── wp-content/             静的ページが読み込む共通アセット
@@ -163,6 +171,13 @@ site-file/
 │   └── uploads/                  画像（2025/12, 2026/01, 03, 09, 10, slider2）
 │
 ├── wp-includes/            WordPress コアの共通 CSS/JS（jQuery、block-library など）
+│
+├── 開発用ファイル/          制作用の作業フォルダ（公開対象外）
+│   ├── DIRECTORY_MAP.md    このファイル
+│   ├── directory_map_YYYYMMDD*.csv  ページ別の一覧（KW・検索数・画像の有無など、日付ごとに版を保存）
+│   ├── kw_all/             キーワード別の SEO 調査・記事素材（00_*.csv 見出し抽出、01_* 記事案など）
+│   ├── A01〜A04*.md        SEO記事制作の手順書（kw_all の素材から構成・本文を作る指示）
+│   └── *.py                見出し抽出・コラム一覧生成・ラッコ DL・SERP 取得などのスクリプト
 │
 └── ec/                     EC サイト本体（WordPress 一式・PHP）
     ├── wp-admin/           管理画面
@@ -181,7 +196,7 @@ site-file/
 ### ファイル数のめやす
 
 - 全体: 約2万3千ファイル（うち約1万9千が `ec/` 内の WordPress・プラグイン）
-- 静的サイトのページ: `index.html` × 69
+- 静的サイトのページ: `index.html` × 75
 - `ec/` は PHP が約1万3千ファイルで、大半は WooCommerce と Google Site Kit のプラグインです。
 
 ---
@@ -193,4 +208,5 @@ site-file/
 - **リンク表記ゆれ**: `/ec/product/pirece-aotsuru` は、末尾スラッシュあり・なしの両方の書き方でリンクされています。WordPress 側でリダイレクトされるので動作はしますが、揃えておくと無難です。
 - **スペル**: `kazari/pirece/` は「pierce（ピアス）」の綴りと違いますが、公開中の URL なので変えるならリダイレクトの設定が必要です。
 - **URL の重複**: `j-cloth/j-cloth/` は親ディレクトリと同じ名前になっています。
+- **コラム一覧のタイトル**: `/column/` は神社・和服の2セクションになりましたが、`<title>` は「神社参拝ガイド｜…」のままです。和服を含む表現にするか検討の余地があります。
 - **未使用のテーマ**: `ec/wp-content/themes/` には使っていないテーマが多く残っています（使用中は Cocoon）。
