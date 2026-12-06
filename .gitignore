@@ -9,3 +9,6 @@ wp-config.php
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ログイン情報を含むスクリプト
+開発用ファイル/rakko_dl*.py
