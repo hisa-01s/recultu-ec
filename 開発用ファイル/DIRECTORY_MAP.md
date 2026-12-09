@@ -1,13 +1,14 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-06（和服コラム7記事にアイキャッチ・h2画像を設定、コラム一覧に和服サムネイルを追加、ページ数の表記を75に統一、`.htaccess`・`開発用ファイル/` を構成に追記） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-10（全75ページに Search Console 所有権確認タグを追加したことを追記、`開発用ファイル/` の構成を directorymap・contentsmap01/02 フォルダに合わせて更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
 - **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全75ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
 - **EC サイト `/ec/`**: WordPress + WooCommerce のサイト本体（PHP）。商品ページ・カート・マイアカウントはここで動的に生成されます。
 
-> `sitemap.xml` の75件と、ローカルにある `index.html` の75件は完全に一致しています（2026-12-06 確認）。静的ページどうしのリンク切れはありません。
+> `sitemap.xml` の75件と、ローカルにある `index.html` の75件は完全に一致しています（2026-12-10 確認）。静的ページどうしのリンク切れはありません。
+> 全75ページの `<head>` に Google Search Console の所有権確認タグ（`google-site-verification`）が入っています（2026-12-09 追加）。
 
 ---
 
@@ -174,10 +175,14 @@ site-file/
 │
 ├── 開発用ファイル/          制作用の作業フォルダ（公開対象外）
 │   ├── DIRECTORY_MAP.md    このファイル
-│   ├── directory_map_YYYYMMDD*.csv  ページ別の一覧（KW・検索数・画像の有無など、日付ごとに版を保存）
+│   ├── directorymap/       ページ別の一覧 directory_map_YYYYMMDD*.csv（KW・検索数・画像の有無など、日付ごとに版を保存）
+│   ├── contentsmap01/      コンテンツマップ contents_map_YYYYMMDD.csv（ディレクトリマップから作成）
+│   ├── contentsmap02/      コンテンツマップ02 contents_map02_YYYYMMDD.csv（URL・KW・検索数・第1〜3階層・kw_all ファイル）
 │   ├── kw_all/             キーワード別の SEO 調査・記事素材（00_*.csv 見出し抽出、01_* 記事案など）
 │   ├── A01〜A04*.md        SEO記事制作の手順書（kw_all の素材から構成・本文を作る指示）
+│   ├── *product_ideas_*.csv  商品アイデアの調査結果（2026-11-07）
 │   └── *.py                見出し抽出・コラム一覧生成・ラッコ DL・SERP 取得などのスクリプト
+│                           （ログイン情報を含む rakko_dl*.py は .gitignore で除外）
 │
 └── ec/                     EC サイト本体（WordPress 一式・PHP）
     ├── wp-admin/           管理画面
