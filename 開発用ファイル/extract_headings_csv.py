@@ -10,6 +10,7 @@
 """
 import csv
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -75,7 +76,17 @@ def read_urls(d):
     rows = []
     with open(path, encoding='utf-8-sig') as f:
         for line in f:
-            parts = line.strip().split('	')
+            line = line.strip()
+            m = re.fullmatch(r'(\d+)\.\s+(https?://.+)', line)  # 「1. https://...」形式
+            if m:
+                rank, url = m.group(1), m.group(2).strip()
+                # 省略URL（...）や注記付き（（←...））の行は取得しない
+                if '...' in url or '（' in url:
+                    print(f'{d}: スキップ（注記/省略付きURL）: {line[:80]}')
+                    continue
+                rows.append({'rank': rank, 'url': url, 'title': ''})
+                continue
+            parts = line.split('	')
             url = parts[-1].strip()
             if not url.startswith('http'):
                 continue
