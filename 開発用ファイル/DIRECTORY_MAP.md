@@ -1,14 +1,14 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-10（全75ページに Search Console 所有権確認タグを追加したことを追記、`開発用ファイル/` の構成を directorymap・contentsmap01/02 フォルダに合わせて更新。directory_map／contents_map／contents_map02 の 20261210 版を作成：神社コラム8記事の h2 画像を実ページに合わせて更新、kw_all に追加された未作成記事29件を追加） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-11（コラムに飾りカテゴリ `/column/kazari/` を新設し29記事を追加、全104ページに更新。directory_map／contents_map／contents_map02 の 20261211 版を作成：未作成だった29件を公開済みの行（URL・title・階層・sitemap・画像有無・kw_all ファイル）に更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
-- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全75ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
+- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全104ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
 - **EC サイト `/ec/`**: WordPress + WooCommerce のサイト本体（PHP）。商品ページ・カート・マイアカウントはここで動的に生成されます。
 
 > `sitemap.xml` の75件と、ローカルにある `index.html` の75件は完全に一致しています（2026-12-10 確認）。静的ページどうしのリンク切れはありません。
-> 全75ページの `<head>` に Google Search Console の所有権確認タグ（`google-site-verification`）が入っています（2026-12-09 追加）。
+> 全104ページの `<head>` に Google Search Console の所有権確認タグ（`google-site-verification`）が入っています（2026-12-09 追加）。
 
 ---
 
@@ -167,7 +167,7 @@
 | 木札・プレート | `/plate/` | 3 |
 | シーズン | `/season/` | 2 |
 | コラム（神社・和服・飾り） | `/column/`, `/column/shrine/`, `/column/j-cloth/`, `/column/kazari/` | 80（一覧1＋記事79） |
-| **合計** | | **75** |
+| **合計** | | **104** |
 
 ---
 
@@ -211,7 +211,7 @@ site-file/
 │   ├── contentsmap01/      コンテンツマップ contents_map_YYYYMMDD.csv（ディレクトリマップから作成）
 │   ├── contentsmap02/      コンテンツマップ02 contents_map02_YYYYMMDD.csv（URL・KW・検索数・第1〜3階層・kw_all ファイル）
 │   ├── kw_all/             キーワード別の SEO 調査・記事素材（00_*.csv 見出し抽出、01_* 記事案など）
-│   │                       （ページ未作成のテーマは各マップに「（未作成）」行として記載。2026-12-10 時点で31件）
+│   │                       （ページ未作成のテーマは各マップに「（未作成）」行として記載。2026-12-11 時点で2件）
 │   ├── A01〜A04*.md        SEO記事制作の手順書（kw_all の素材から構成・本文を作る指示）
 │   ├── *product_ideas_*.csv  商品アイデアの調査結果（2026-11-07）
 │   └── *.py                見出し抽出・コラム一覧生成・ラッコ DL・SERP 取得などのスクリプト
