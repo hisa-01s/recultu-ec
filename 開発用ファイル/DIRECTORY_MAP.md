@@ -1,13 +1,14 @@
 # re-cultu.com ディレクトリマップ
 
-作成日: 2026-11-27 ／ 更新日: 2026-12-06（和服コラム7記事にアイキャッチ・h2画像を設定、コラム一覧に和服サムネイルを追加、ページ数の表記を75に統一、`.htaccess`・`開発用ファイル/` を構成に追記） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
+作成日: 2026-11-27 ／ 更新日: 2026-12-11（コラムに飾りカテゴリ `/column/kazari/` を新設し29記事を追加、全104ページに更新。directory_map／contents_map／contents_map02 の 20261211 版を作成：未作成だった29件を公開済みの行（URL・title・階層・sitemap・画像有無・kw_all ファイル）に更新） ／ 対象: `site-file/`（ドメイン: https://re-cultu.com/）
 
 サイトは2つの部分でできています。
 
-- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全75ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
+- **静的サイト（メディア部分）**: 各ディレクトリの `index.html` が1ページ。全104ページ。WordPress（Cocoon テーマ）から書き出した静的 HTML です。
 - **EC サイト `/ec/`**: WordPress + WooCommerce のサイト本体（PHP）。商品ページ・カート・マイアカウントはここで動的に生成されます。
 
-> `sitemap.xml` の75件と、ローカルにある `index.html` の75件は完全に一致しています（2026-12-06 確認）。静的ページどうしのリンク切れはありません。
+> `sitemap.xml` の75件と、ローカルにある `index.html` の75件は完全に一致しています（2026-12-10 確認）。静的ページどうしのリンク切れはありません。
+> 全104ページの `<head>` に Google Search Console の所有権確認タグ（`google-site-verification`）が入っています（2026-12-09 追加）。
 
 ---
 
@@ -44,7 +45,7 @@
 ├── season/                         シーズン（カテゴリトップ）
 │   └── ichiryu/                    一粒万倍日とは？2026年はいつ？
 │
-├── column/                         コラム一覧（神社・和服の2セクション、サムネイル付き）
+├── column/                         コラム一覧（神社・和服・飾りの3セクション、サムネイル付き）
 │   ├── css/column-index.css        コラム一覧専用スタイル
 │   ├── j-cloth/                    和服コラム記事（7記事・各記事アイキャッチ＋h2画像あり）
 │   │                               ※ 一覧ページなし。スタイルは shrine/css/style.css を共用
@@ -55,6 +56,38 @@
 │   │   ├── hairstyle/              和装の髪型ガイド
 │   │   ├── wedding_hair/           和装結婚式の髪型
 │   │   └── wedding_photo/          和装ウエディングフォトの相場と選び方
+│   ├── kazari/                     飾りコラム記事（29記事・アイキャッチ／h2画像は未設定）
+│   │                               ※ 一覧ページなし。スタイルは shrine/css/style.css を共用
+│   │                               ※ 生成: 開発用ファイル/build_kazari_column.py（kw_all/<記事名>/01_05.txt から）
+│   │   ├── bob_headband/           ボブのカチューシャアレンジ
+│   │   ├── brooch_usage/           ブローチの使い方
+│   │   ├── failure_recovery/       失敗したときの立ち直り方
+│   │   ├── graduation_elementary/  小学生の卒業式の髪型
+│   │   ├── graduation_mother/      卒業式の母親の髪型は何もしないでもいい？ボブ・ロング別の簡単アレンジと整え方
+│   │   ├── haircomb_usage/         ヘアコームの使い方
+│   │   ├── hakama_accessory/       卒業式の袴に合う髪飾りの選び方
+│   │   ├── hakama_elementary/      小学生の袴に合う髪型
+│   │   ├── hakama_obi/             袴の帯飾りの選び方とつけ方
+│   │   ├── hakama_short/           ショートヘアの袴ヘア
+│   │   ├── japanese_colors/        色の和名一覧
+│   │   ├── kamakura_experience/    鎌倉の体験スポットおすすめ
+│   │   ├── kamakura_zakka/         鎌倉のおすすめ雑貨屋さん
+│   │   ├── kanzashi_gift/          かんざしのプレゼント
+│   │   ├── kanzashi_shorthair/     短い髪でもかんざしは使える？ボブ・ショート・ミディアム別の挿し方とアレンジ
+│   │   ├── kindergarten_teacher/   卒園式の保育士の髪型
+│   │   ├── seijin_photoshoot/      成人式の前撮りの髪型
+│   │   ├── seijin_ribbon/          成人式のリボン髪飾り
+│   │   ├── seijin_shorthair/       成人式の髪飾り ショートヘア編
+│   │   ├── seijin_tsumami/         成人式のつまみ細工の髪飾り
+│   │   ├── seijin_white/           成人式の白い髪飾り
+│   │   ├── shichigosan_3yo/        七五三3歳の髪飾り
+│   │   ├── taisho_clothes/         大正ロマンの服とは？女性・男性の服装の特徴と現代風コーデ・レンタルの楽しみ方
+│   │   ├── taisho_hairstyle/       大正ロマンの髪型
+│   │   ├── wedding_fukusa/         結婚式の袱紗（ふくさ）男性編
+│   │   ├── wedding_hairaccessory/  結婚式参列の髪飾り（ヘアアクセ）マナー
+│   │   ├── wedding_kimono/         結婚式の着物マナー
+│   │   ├── wedding_manners/        結婚式お呼ばれの髪型マナー
+│   │   └── yukata_coordinate/      おしゃれな浴衣コーデのコツ
 │   └── shrine/                     神社コラム記事（43記事）
 │       │                           ※ /column/shrine/ は /column/ へ301リダイレクト
 │       ├── css/style.css           コラム記事共通スタイル（神社・和服）
@@ -133,8 +166,8 @@
 | 飾り物・アクセサリー | `/kazari/` | 5 |
 | 木札・プレート | `/plate/` | 3 |
 | シーズン | `/season/` | 2 |
-| コラム（神社・和服） | `/column/`, `/column/shrine/`, `/column/j-cloth/` | 51（一覧1＋記事50） |
-| **合計** | | **75** |
+| コラム（神社・和服・飾り） | `/column/`, `/column/shrine/`, `/column/j-cloth/`, `/column/kazari/` | 80（一覧1＋記事79） |
+| **合計** | | **104** |
 
 ---
 
@@ -174,10 +207,15 @@ site-file/
 │
 ├── 開発用ファイル/          制作用の作業フォルダ（公開対象外）
 │   ├── DIRECTORY_MAP.md    このファイル
-│   ├── directory_map_YYYYMMDD*.csv  ページ別の一覧（KW・検索数・画像の有無など、日付ごとに版を保存）
+│   ├── directorymap/       ページ別の一覧 directory_map_YYYYMMDD*.csv（KW・検索数・画像の有無など、日付ごとに版を保存）
+│   ├── contentsmap01/      コンテンツマップ contents_map_YYYYMMDD.csv（ディレクトリマップから作成）
+│   ├── contentsmap02/      コンテンツマップ02 contents_map02_YYYYMMDD.csv（URL・KW・検索数・第1〜3階層・kw_all ファイル）
 │   ├── kw_all/             キーワード別の SEO 調査・記事素材（00_*.csv 見出し抽出、01_* 記事案など）
+│   │                       （ページ未作成のテーマは各マップに「（未作成）」行として記載。2026-12-11 時点で2件）
 │   ├── A01〜A04*.md        SEO記事制作の手順書（kw_all の素材から構成・本文を作る指示）
+│   ├── *product_ideas_*.csv  商品アイデアの調査結果（2026-11-07）
 │   └── *.py                見出し抽出・コラム一覧生成・ラッコ DL・SERP 取得などのスクリプト
+│                           （ログイン情報を含む rakko_dl*.py は .gitignore で除外）
 │
 └── ec/                     EC サイト本体（WordPress 一式・PHP）
     ├── wp-admin/           管理画面

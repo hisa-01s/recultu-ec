@@ -27,6 +27,9 @@ Version:    1.1.3
 .header .header-icons a.header-icon:hover{background-color:rgba(255,255,255,.2)}
 .header-icon svg{display:block}
 .header-icon-label{font-size:11px;white-space:nowrap}
+/* スクロール時（固定ヘッダー）は画面右端に固定してロゴとの重なりを防ぐ */
+.fixed-header .header div.header-in{position:static}
+.fixed-header .header-icons{top:50%;right:12px;transform:translateY(-50%)}
 
 /************************************
 ** レスポンシブデザイン用のメディアクエリ
